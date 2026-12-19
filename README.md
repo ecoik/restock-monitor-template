@@ -23,6 +23,22 @@ More from Ecoik: https://ecoik.com
 - Stops on HTTP block (403/429) or 3 consecutive failures instead of
   hammering the site.
 
+## How this differs from changedetection.io
+
+[changedetection.io](https://github.com/dgtlmoon/changedetection.io) is a
+mature, general-purpose page monitor: many URLs, visual selectors,
+price/restock detection and many notification channels. Self-hosting is
+free; its hosted plan is listed at $8.99/month. If you need to watch many
+pages or want a ready-made dashboard, use it.
+
+This template is narrower on purpose. A custom parser turns one site's
+public data into structured items, filters by plan, region and price, and
+alerts only on a new restock — unrelated page edits, high-tier changes
+and repeat sightings stay silent instead of becoming notification noise.
+It deploys on the Cloudflare Workers free tier (Cron + D1), so there is
+no server to keep running. The trade-off: each new site needs its own
+parser, and a site redesign can break it until that parser is updated.
+
 ## Boundaries
 
 - Public pages only. No login, no cookies, no captcha solving, no
