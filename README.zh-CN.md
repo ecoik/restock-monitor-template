@@ -1,0 +1,55 @@
+# 补货监控模板
+
+单站点补货/价格变化监控：抓公开页面、解析、只留你要的档位和地区、去重、新补货才推 Telegram。通用盯网页工具整页一变就报，这个只报你要的那件货回来。
+
+真实通知演示频道（BuyVM 低价档）：https://t.me/ecoikrestock
+易科 Ecoik：https://ecoik.com
+
+[English](README.md)
+
+## 做什么
+
+- 每 5 分钟查一个公开数据源。
+- 示例解析器：BuyVM 公开库存脚本 `plans.js`，只报 ≤$7/月档（512/1024/2048）在四个机房补货，高配和 Slab 变化不报。
+- 指纹去重：一次补货报一条，售罄后清指纹，下次补货再报。
+- 只在新补货时推 Telegram，缺货不刷屏。
+- 被 HTTP 拦截（403/429）或连续失败 3 次自动停，不硬刷。
+
+## 边界
+
+- 只盯公开页面。不登录、不用 cookie、不解验证码、不自动下单。登录后才看得到库存的站，这套用不了。
+- 5 分钟一查，不是秒级。站点没拦你不等于许可，被封就停。
+- 站点改版解析会失效，这是常态，解析器就一个小文件，改它。
+
+## 开源边界
+
+引擎、BuyVM 示例解析器、过滤、去重、Telegram 推送在此 MIT 开源。为某个客户的指定站点写的解析器不开源，归客户。
+
+## 本地跑（Python，零依赖）
+
+```bash
+cp config.example.json config.json   # 改机房/档位/频道
+export TELEGRAM_BOT_TOKEN=...        # 你的 bot，频道管理员
+python3 monitor.py config.json
+python3 tests/fixture_test.py        # 离线 fixture 测试
+```
+
+## 部署 Cloudflare Workers（免费额度）
+
+`worker/worker.js` 是同一套监控的 Cron Worker 版，状态存 D1，机器关机也照跑。
+
+```bash
+cd worker
+cp wrangler.toml.example wrangler.toml
+wrangler d1 create restock-monitor   # 把 id 填进 wrangler.toml
+wrangler secret put TELEGRAM_BOT_TOKEN
+wrangler deploy
+```
+
+Cron 每 5 分钟触发，Worker 地址能看最近检查和补货记录。
+
+## 换别的站
+
+写一个解析器，返回 `{"plan", "price", "location", "available", "url"}` 形状的条目，config 指向你的数据源。过滤宁严勿松，噪音多了监控就被静音了。
+
+MIT 协议。易科 Ecoik — https://ecoik.com

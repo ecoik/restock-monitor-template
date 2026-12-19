@@ -1,0 +1,1 @@
+{"interval_seconds":300,"plans":{"1024":"$3.50/mo","2048":"$7/mo","512":"$24/yr"},"regions":["Las Vegas","New York","Miami","Luxembourg"],"site":"buyvm","source_url":"https://buyvm.net/assets/js/plans.js","telegram":{"bot_token_env":"TELEGRAM_BOT_TOKEN","chat_id":"@your_channel"}}

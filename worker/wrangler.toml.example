@@ -1,0 +1,14 @@
+name = "restock-monitor"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+TELEGRAM_CHAT_ID = "@your_channel"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "restock-monitor"
+database_id = "REPLACE_WITH_YOUR_D1_ID"

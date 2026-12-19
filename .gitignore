@@ -1,0 +1,4 @@
+state.json
+config.json
+wrangler.toml
+__pycache__/
