@@ -17,7 +17,7 @@ No server. Python locally with zero dependencies, or Cloudflare Workers Cron + D
 
 ---
 
-Live demo channel (BuyVM low tiers, real notifications): [t.me/ecoikrestock](https://t.me/ecoikrestock).
+Live demo: channel [t.me/ecoikrestock](https://t.me/ecoikrestock) broadcasts every change; bot [@ecoikrestock_bot](https://t.me/ecoikrestock_bot) only pings you for the plans you pick.
 
 More from Ecoik: [ecoik.com](https://ecoik.com) · [payout calculators & teardowns](https://tools.ecoik.com)
 
@@ -79,6 +79,29 @@ and repeat sightings stay silent instead of becoming notification noise.
 It deploys on the Cloudflare Workers free tier (Cron + D1), so there is
 no server to keep running. The trade-off: each new site needs its own
 parser, and a site redesign can break it until that parser is updated.
+
+## Patterns from running it live
+
+Learned by running the demo against real flash restocks (some plans sell
+out in under a minute):
+
+- **Broadcast + private subscription, both.** A channel is discovery;
+  it has no per-user settings, so heavy nights become spam and people
+  mute it. Per-plan private subscriptions (cooldown, quiet hours, budget
+  cap) are what actually get seen. Put a "subscribe to this plan" button
+  under every channel post, deep-linking to `t.me/<bot>?start=sub_<key>`.
+- **One card, everything in it.** Price, spec, network, coupon, how long
+  it was out, how many times it restocked today, and your own sell-out
+  stats (fastest / average). The reader decides in one glance; buttons
+  for order, history, unsubscribe-this-plan, pause-all.
+- **Aggregate same-round changes** into one message with per-plan order
+  buttons instead of ringing the phone once per plan.
+- **Never miss beats a few seconds faster.** Polling harder hits rate
+  limits (429) and a backoff window silently eats events. Keep a second
+  data source to fail over to, and alert yourself when checks stall.
+- **Defaults fast, noise controls opt-in.** New users get instant alerts
+  and a one-tap preset; cooldown and anti-flap delay are settings, not
+  defaults imposed on everyone.
 
 ## Limits
 
